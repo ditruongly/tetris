@@ -1,0 +1,251 @@
+:root {
+  --bg: #0f1b2a;
+  --bg-accent: #24364d;
+  --panel: rgba(20, 30, 48, 0.88);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --primary: #f5c765;
+  --secondary: #6ee7f2;
+  --accent: #f97b7b;
+  --text: #f6f3ef;
+  --muted: #b7c0cd;
+  --shadow: rgba(5, 10, 20, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Bahnschrift", "Franklin Gothic Medium", "Gill Sans", "Trebuchet MS", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, #24364d 0%, #0f1b2a 55%, #0b1420 100%);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(110, 231, 242, 0.18), transparent 45%),
+    radial-gradient(circle at 80% 15%, rgba(249, 123, 123, 0.15), transparent 40%),
+    radial-gradient(circle at 70% 80%, rgba(245, 199, 101, 0.18), transparent 45%);
+  z-index: -1;
+}
+
+.hero {
+  text-align: center;
+  padding: 48px 16px 24px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-size: 12px;
+  color: var(--secondary);
+  margin: 0 0 12px;
+}
+
+.hero h1 {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  margin: 0 0 12px;
+}
+
+.subtitle {
+  margin: 0 auto;
+  max-width: 520px;
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.8fr);
+  gap: 28px;
+  padding: 0 20px 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+}
+
+.canvas-wrap {
+  position: relative;
+  width: min(360px, 90vw);
+  filter: drop-shadow(0 24px 35px var(--shadow));
+}
+
+#game {
+  width: 100%;
+  height: auto;
+  background: linear-gradient(180deg, rgba(21, 30, 48, 0.9), rgba(8, 12, 20, 0.95));
+  border-radius: 18px;
+  border: 1px solid var(--panel-border);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  backdrop-filter: blur(3px);
+  background: rgba(7, 11, 20, 0.72);
+  border-radius: 18px;
+}
+
+.overlay-title {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.overlay-sub {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.hidden {
+  display: none;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.primary {
+  background: var(--primary);
+  color: #101725;
+}
+
+.ghost {
+  background: transparent;
+  border: 1px solid var(--panel-border);
+  color: var(--text);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 18px 30px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.panel h2,
+.panel h3 {
+  margin: 0 0 12px;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+}
+
+.panel-block {
+  border-bottom: 1px solid var(--panel-border);
+  padding-bottom: 18px;
+}
+
+.panel-block:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+#next {
+  background: rgba(10, 15, 26, 0.8);
+  border-radius: 12px;
+  border: 1px solid var(--panel-border);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stats p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.mobile-controls button {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border: 1px solid var(--panel-border);
+  width: 100%;
+}
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.footer {
+  text-align: center;
+  padding: 10px 16px 32px;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    order: -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .controls {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+}

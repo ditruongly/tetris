@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tetris Arcade</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="backdrop"></div>
+  <header class="hero">
+    <p class="eyebrow">Blockfall Workshop</p>
+    <h1>Tetris Arcade</h1>
+    <p class="subtitle">Stack, spin, and clear lines in a modern take on the classic.</p>
+  </header>
+
+  <main class="layout">
+    <section class="stage">
+      <div class="canvas-wrap">
+        <canvas id="game" width="300" height="600" aria-label="Tetris playfield"></canvas>
+        <div id="overlay" class="overlay hidden">
+          <p class="overlay-title">Game Over</p>
+          <p class="overlay-sub">Press New Game to try again.</p>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="startBtn" class="primary">New Game</button>
+        <button id="pauseBtn" class="ghost">Pause</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-block">
+        <h2>Next</h2>
+        <canvas id="next" width="120" height="120" aria-label="Next piece"></canvas>
+      </div>
+      <div class="panel-block stats">
+        <div>
+          <p class="label">Score</p>
+          <p id="score">0</p>
+        </div>
+        <div>
+          <p class="label">Lines</p>
+          <p id="lines">0</p>
+        </div>
+        <div>
+          <p class="label">Level</p>
+          <p id="level">1</p>
+        </div>
+      </div>
+      <div class="panel-block">
+        <h3>Controls</h3>
+        <ul>
+          <li>Arrow keys: Move</li>
+          <li>Up / X: Rotate</li>
+          <li>Z: Rotate left</li>
+          <li>Down: Soft drop</li>
+          <li>Space: Hard drop</li>
+          <li>P: Pause</li>
+        </ul>
+      </div>
+      <div class="panel-block mobile-controls">
+        <h3>Touch</h3>
+        <div class="pad">
+          <button data-action="left">Left</button>
+          <button data-action="rotate">Rotate</button>
+          <button data-action="right">Right</button>
+          <button data-action="down">Down</button>
+          <button data-action="drop">Drop</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">Built for quick games and high scores.</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
